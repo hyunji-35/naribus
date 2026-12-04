@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    게이지 채움 색: 보라색 한 가지 (#7D4FE3).
+    (예전에는 끝 색이 #DCE4F8 이라 회색 바탕(bar_track)과 거의 같아서 잘 안 보였음)
+    바탕(안 채워진 부분)은 bg_bar_track.xml 의 회색(@color/bar_track) 그대로.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:startColor="#7D4FE3"
+        android:endColor="#7D4FE3" />
+    <corners android:radius="4dp" />
+</shape>

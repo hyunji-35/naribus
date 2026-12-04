@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 흰 카드 위의 아이콘 원 / 화살표 원 (연보라) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#EEEDFE" />
+</shape>

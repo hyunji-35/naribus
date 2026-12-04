@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 관리자 화면 상단 2칸 탭 배경 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#ECE8FB" />
+    <corners android:radius="999dp" />
+</shape>

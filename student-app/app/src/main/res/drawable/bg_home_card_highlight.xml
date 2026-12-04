@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    홈 화면 왕십리역 카드: 보라 → 연파랑 그라데이션 + 오른쪽 위/아래에 은은한 흰 원 장식.
+    (원이 카드 밖으로 나가는 부분은 HomeActivity 에서 둥근 모서리로 잘라낸다)
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#7D4FE3"
+                android:endColor="#8A93F3" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <item
+        android:width="170dp"
+        android:height="170dp"
+        android:gravity="top|end"
+        android:right="-60dp"
+        android:top="-70dp">
+        <shape android:shape="oval">
+            <solid android:color="#1AFFFFFF" />
+        </shape>
+    </item>
+    <item
+        android:width="90dp"
+        android:height="90dp"
+        android:bottom="-40dp"
+        android:gravity="bottom|end"
+        android:right="70dp">
+        <shape android:shape="oval">
+            <solid android:color="#12FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

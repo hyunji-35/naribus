@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "실시간 도착 정보" 버튼 왼쪽의 버스 아이콘 원 (보라 → 연파랑 그라데이션) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient
+        android:angle="315"
+        android:startColor="#7D4FE3"
+        android:endColor="#8A93F3" />
+</shape>

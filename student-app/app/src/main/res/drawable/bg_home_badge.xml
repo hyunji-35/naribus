@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 화면: 그라데이션 카드 안의 "가장 빠름" 배지 (반투명 흰색) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#38FFFFFF" />
+    <corners android:radius="999dp" />
+</shape>
