@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 하단바로 화면을 옮길 때 이전 화면은 그대로 두기 (새 화면이 위에서 페이드인 되는 동안 깜빡임 방지) -->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="180"
+    android:fromAlpha="1.0"
+    android:toAlpha="1.0" />
