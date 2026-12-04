@@ -1,0 +1,44 @@
+# Android / Gradle
+*.iml
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# 비밀 정보 (절대 커밋하지 않기)
+local.properties
+google-services.json
+keystore.properties
+*.jks
+*.keystore
+.env
+.env.*
+secrets.properties
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# 원본 데이터 (개인 소유 기기의 GPS 기록, 용량이 큼)
+data/raw/
+data/*.csv
+data/*.json
+logs_shuttlebus*.json
+!data/sample/
+!data/sample/**
+
+# 마크다운 미리보기 도구가 만드는 캐시
+.offline-markdown-preview/
