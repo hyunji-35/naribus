@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rowRoot"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:orientation="horizontal">
+
+    <!-- 좌측: 아이콘 + 연결선 (행 높이가 고정이라 weight가 정상 작동해서 선이 끊기지 않음) -->
+    <FrameLayout
+        android:layout_width="24dp"
+        android:layout_height="match_parent">
+
+        <!-- 연결선: 위아래 끝까지 채우고, 아이콘이 그 위에 겹쳐서 중앙에 표시됨 -->
+        <View
+            android:id="@+id/vConnectLine"
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:background="#C9C9C9" />
+
+        <ImageView
+            android:id="@+id/ivStopIcon"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_stop_dot" />
+    </FrameLayout>
+
+    <!-- 정류장명 -->
+    <TextView
+        android:id="@+id/tvStopName"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:gravity="center_vertical"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"
+        tools:text="정류장명" />
+
+</LinearLayout>

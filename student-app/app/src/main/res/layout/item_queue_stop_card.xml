@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 혼잡도 투표 화면: 정류장 하나의 줄 상태 + 투표 버튼 (왕십리역 / 한양여대 정문 두 번 include) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_home_small_card"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <!-- 정류장 이름 + 최근 10분 인원 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/queueDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/bg_queue_chip" />
+
+        <TextView
+            android:id="@+id/queueStopName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="왕십리역 정류장 줄"
+            android:textColor="@color/home_title"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/queueCountTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="최근 10분 · 0명"
+            android:textColor="@color/home_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- 줄 서 있는 사람 아이콘 5개 + 결과 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/queuePeople"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/queueResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="아직 투표가 없어요"
+                android:textColor="@color/home_title"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/queueHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="첫 번째로 줄 상황을 알려 주세요"
+                android:textColor="@color/home_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 분포 막대 (여유 / 보통 / 혼잡 인원 비율) -->
+    <LinearLayout
+        android:id="@+id/queueBar"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/queueBar0"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_queue_bar_seg" />
+
+        <View
+            android:id="@+id/queueBar1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_queue_bar_seg" />
+
+        <View
+            android:id="@+id/queueBar2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_queue_bar_seg" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/queueCount0"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="여유 0명"
+            android:textColor="@color/home_muted"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/queueCount1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="보통 0명"
+            android:textColor="@color/home_muted"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/queueCount2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:text="혼잡 0명"
+            android:textColor="@color/home_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="#EEEAFB" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="지금 줄 어때요?"
+        android:textColor="@color/home_title"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- 투표 버튼 3개 (코드에서 채움) -->
+    <LinearLayout
+        android:id="@+id/queueOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal" />
+
+    <TextView
+        android:id="@+id/queueMyVote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="정류장에서 본 줄 상황을 골라 주세요"
+        android:textColor="@color/home_muted"
+        android:textSize="12sp" />
+</LinearLayout>

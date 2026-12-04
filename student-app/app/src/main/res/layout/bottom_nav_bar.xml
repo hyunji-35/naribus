@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Figma 디자인: 흰 알약 모양으로 떠 있는 하단바 / 아이콘 + 아래 작은 글자 / 선택된 탭은 회색 원 배경.
+    * 모든 id는 기존과 동일 (Java 코드가 id로 뷰를 찾기 때문에 바꾸면 안 됨)
+    * 글자(tvNav...) 순서: 셔틀버스 · 커뮤니티 · 홈 · 분실물 · 마이 (색은 각 화면 Java 가 바꿈)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottomNavBar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@android:color/transparent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_bottom_nav_pill"
+        android:elevation="8dp">
+
+        <!-- 셔틀버스 -->
+        <LinearLayout
+            android:id="@+id/navShuttleBus"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivNavShuttleBus"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="7dp"
+                android:contentDescription="셔틀버스"
+                android:src="@drawable/ic_nav_bus"
+                android:tint="@color/navy_header"
+                android:background="@drawable/bg_nav_selected" />
+
+            <TextView
+                android:id="@+id/tvNavShuttleBus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:includeFontPadding="false"
+                android:text="셔틀버스"
+                android:textSize="10sp"
+                android:textColor="@color/navy_header" />
+        </LinearLayout>
+
+        <!-- 커뮤니티 -->
+        <LinearLayout
+            android:id="@+id/navCommunity"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivNavCommunity"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="7dp"
+                android:contentDescription="커뮤니티"
+                android:src="@drawable/ic_nav_community"
+                android:tint="@color/nav_inactive" />
+
+            <TextView
+                android:id="@+id/tvNavCommunity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:includeFontPadding="false"
+                android:text="커뮤니티"
+                android:textSize="10sp"
+                android:textColor="@color/nav_inactive" />
+        </LinearLayout>
+
+        <!-- 홈 (방면별 도착 정보 미리보기 화면) -->
+        <LinearLayout
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivNavHome"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="7dp"
+                android:contentDescription="홈"
+                android:src="@drawable/ic_nav_home"
+                android:tint="@color/nav_inactive" />
+
+            <TextView
+                android:id="@+id/tvNavHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:includeFontPadding="false"
+                android:text="홈"
+                android:textSize="10sp"
+                android:textColor="@color/nav_inactive" />
+        </LinearLayout>
+
+        <!-- 분실물 -->
+        <LinearLayout
+            android:id="@+id/navLostItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivNavLostItem"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="7dp"
+                android:contentDescription="분실물"
+                android:src="@drawable/ic_nav_lost"
+                android:tint="@color/nav_inactive" />
+
+            <TextView
+                android:id="@+id/tvNavLostItem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:includeFontPadding="false"
+                android:text="분실물"
+                android:textSize="10sp"
+                android:textColor="@color/nav_inactive" />
+        </LinearLayout>
+
+        <!-- 마이페이지 -->
+        <LinearLayout
+            android:id="@+id/navMyPage"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivNavMyPage"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="7dp"
+                android:contentDescription="마이페이지"
+                android:src="@drawable/ic_nav_mypage"
+                android:tint="@color/nav_inactive" />
+
+            <TextView
+                android:id="@+id/tvNavMyPage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:includeFontPadding="false"
+                android:text="마이"
+                android:textSize="10sp"
+                android:textColor="@color/nav_inactive" />
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>

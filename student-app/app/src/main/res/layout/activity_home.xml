@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    홈 화면 (리디자인)
+    ┌ 인사말 · 한양여자대학교 셔틀버스 · 운행 상태            (학교 엠블럼) ┐
+    │ [메인 카드] 왕십리역 도착 N분 후 + 버스 그림 + 진행 바 + 버튼 2개      │
+    │ 다른 정류장 · 노선: [한양여대 정문] [한양대·마장역 (준비 중)]          │
+    │ [공지사항] 관리자가 올린 운행 공지 최근 2건                          │
+    │ [배너] 학교 홈페이지 배너 (HomeBanners.java 에서 관리)               │
+    └──────────────────────────────────────────────────────────┘
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- ===== 1. 상단 인사말 + 학교 엠블럼 ===== -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- 오른쪽 위: 은은한 빛 + 학교 엠블럼 -->
+                <View
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    android:layout_gravity="end|top"
+                    android:layout_marginTop="-20dp"
+                    android:layout_marginEnd="-30dp"
+                    android:background="@drawable/bg_home_header_glow" />
+
+                <ImageView
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:layout_gravity="end|top"
+                    android:layout_marginTop="10dp"
+                    android:alpha="0.95"
+                    android:contentDescription="한양여자대학교 엠블럼"
+                    android:src="@drawable/img_hywu_emblem" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="90dp"
+                    android:orientation="vertical">
+
+                    <!-- "좋은 오후예요!" (시간대별) -->
+                    <TextView
+                        android:id="@+id/tvHomeGreeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/dir_wangsimni"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvHomeTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="한양여자대학교\n셔틀버스"
+                        android:textColor="@color/home_title"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <!-- "오후 3:07 · 운행 중" -->
+                    <TextView
+                        android:id="@+id/tvHomeStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/home_muted"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- ===== 2. 메인 카드: 왕십리역 도착 정보 ===== -->
+            <FrameLayout
+                android:id="@+id/homeMainCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_home_main_card"
+                android:clickable="true"
+                android:elevation="4dp"
+                android:focusable="true">
+
+                <!-- 날씨 효과 (눈 / 비 / 가을 낙엽): 카드 글자보다 뒤에 그려짐 -->
+                <com.example.shuttlebus.WeatherEffectView
+                    android:id="@+id/homeWeatherEffect"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="18dp">
+
+                <!-- 배지 + 오른쪽 화살표 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/homeMainBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_home_soft_pill"
+                        android:paddingStart="12dp"
+                        android:paddingTop="5dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="5dp"
+                        android:text="왕십리역에서 학교 가는 셔틀"
+                        android:textColor="#3C3489"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <FrameLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_home_icon_lavender">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:rotation="180"
+                            android:src="@drawable/ic_back"
+                            app:tint="@color/home_sub" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- 큰 ETA + 버스 그림 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="true"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/homeMainEta"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:includeFontPadding="false"
+                                android:text="-"
+                                android:textColor="@color/dir_wangsimni"
+                                android:textSize="52sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/homeMainEtaUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:includeFontPadding="false"
+                                android:text="분 후 도착"
+                                android:textColor="@color/home_title"
+                                android:textSize="22sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/homeMainStop"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="왕십리역 정류장"
+                            android:textColor="@color/home_title"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/homeMainSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/home_muted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="118dp"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="나리버스"
+                        android:src="@drawable/img_bus_nari" />
+                </LinearLayout>
+
+                <!-- 진행 바: 출발 정류장 ── (지금 여기!) ── 도착 정류장 -->
+                <FrameLayout
+                    android:id="@+id/homeStrip"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_marginTop="6dp"
+                    android:clipChildren="false">
+
+                    <View
+                        android:id="@+id/homeStripTrack"
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginStart="7dp"
+                        android:layout_marginEnd="7dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/bg_home_strip_track" />
+
+                    <View
+                        android:id="@+id/homeStripFill"
+                        android:layout_width="0dp"
+                        android:layout_height="4dp"
+                        android:layout_gravity="bottom|start"
+                        android:layout_marginStart="7dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/bg_home_strip_fill" />
+
+                    <View
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_gravity="bottom|start"
+                        android:layout_marginBottom="7dp"
+                        android:background="@drawable/bg_home_stop_dot" />
+
+                    <View
+                        android:id="@+id/homeStripEndDot"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_gravity="bottom|end"
+                        android:layout_marginBottom="7dp"
+                        android:background="@drawable/bg_home_stop_dot"
+                        android:backgroundTint="#C9C6DA" />
+
+                    <!-- 버스 위치 표시 (코드에서 좌우 위치 이동) -->
+                    <LinearLayout
+                        android:id="@+id/homeStripBus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:visibility="invisible">
+
+                        <TextView
+                            android:id="@+id/homeStripBubble"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_home_bubble"
+                            android:paddingStart="8dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="2dp"
+                            android:text="지금 여기!"
+                            android:textColor="@color/white"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <FrameLayout
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginTop="2dp"
+                            android:background="@drawable/bg_home_bus_marker">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_nav_bus"
+                                app:tint="@color/dir_wangsimni" />
+                        </FrameLayout>
+                    </LinearLayout>
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/homeStripStartLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="한양여대"
+                        android:textColor="@color/home_title"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/homeStripEndLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="왕십리역"
+                        android:textColor="@color/home_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- 버튼 2개 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/homeBtnLive"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="실시간 위치"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/dir_wangsimni"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_location_pin"
+                        app:iconGravity="textStart"
+                        app:iconSize="18dp"
+                        app:iconTint="@color/white" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/homeBtnQueue"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="혼잡도 투표"
+                        android:textColor="@color/dir_wangsimni"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#F1EEFC"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_queue_people"
+                        app:iconGravity="textStart"
+                        app:iconSize="18dp"
+                        app:iconTint="@color/dir_wangsimni" />
+                </LinearLayout>
+            </LinearLayout>
+            </FrameLayout>
+
+            <!-- ===== 3. 다른 정류장 · 노선 ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="다른 정류장도 확인해보세요"
+                    android:textColor="@color/home_title"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/homeAllTimetable"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:text="전체 시간표 ›"
+                    android:textColor="@color/dir_wangsimni"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/homeCardSchool"
+                    layout="@layout/item_home_stop_card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/homeCardHanyang"
+                    layout="@layout/item_home_stop_card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- ===== 4. 공지사항 (관리자가 올린 운행 공지) ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_home_small_card"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_admin_campaign"
+                        app:tint="@color/dir_wangsimni" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="운행 공지"
+                        android:textColor="@color/home_title"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/homeNoticeMore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="4dp"
+                        android:text="더보기 ›"
+                        android:textColor="@color/dir_wangsimni"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- 최근 공지 2건 (코드에서 채움) -->
+                <LinearLayout
+                    android:id="@+id/homeNoticeList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- ===== 5. 학교 배너 (HomeBanners.java) ===== -->
+            <FrameLayout
+                android:id="@+id/homeBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/homeBannerImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="112dp"
+                    android:background="@drawable/bg_home_banner_default"
+                    android:contentDescription="학교 배너"
+                    android:scaleType="centerCrop" />
+
+                <!-- 배너 이미지가 없을 때(기본 배너)만 보이는 글자 -->
+                <LinearLayout
+                    android:id="@+id/homeBannerText"
+                    android:layout_width="match_parent"
+                    android:layout_height="112dp"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="96dp">
+
+                    <TextView
+                        android:id="@+id/homeBannerTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#3C3489"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/homeBannerSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="#5B4FA8"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/homeBannerEmblem"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="20dp"
+                    android:alpha="0.85"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/img_hywu_emblem" />
+
+                <!-- 배너가 여러 장일 때 몇 번째인지 표시하는 점 -->
+                <LinearLayout
+                    android:id="@+id/homeBannerDots"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal" />
+            </FrameLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 하단 네비게이션 바 (공통) -->
+    <include
+        android:id="@+id/bottomNavBar"
+        layout="@layout/bottom_nav_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

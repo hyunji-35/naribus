@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 기존 shuttlebus 색상 -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- ▼ 상단바 / 하단 네비게이션 아이콘 색을 앱 전체에서 통일하기 위한 대표 네이비 색상 -->
+    <color name="navy_header">#1B0C72</color>   <!-- Figma 메인 남보라 (스크린샷 기준 추정값) -->
+    <color name="text_secondary">#6B6B6B</color>
+
+    <!-- ▼ 흰 카드 / 혼잡도 단계 색상 (schoolbus 프로젝트에서 가져옴) -->
+
+    <color name="level_easy">#8DC63F</color>   <!-- 여유 : 초록 -->
+    <color name="level_normal">#F4D03F</color> <!-- 보통 : 노랑 -->
+    <color name="level_busy">#E05C5C</color>   <!-- 혼잡 : 빨강 -->
+    <color name="bar_track">#E3E3E3</color>
+
+
+    <color name="text_primary">#1A1A1A</color>
+    <color name="bus_orange">#F5841F</color>
+
+    <!-- ▼ Figma 새 디자인용 색상 (스크린샷 기준 추정값 → Figma에서 정확한 hex 확인 후 여기만 수정하면 앱 전체 반영) -->
+    <color name="brand_accent">#7D4FE3</color>      <!-- + 버튼, 스위치 ON -->
+    <color name="nav_inactive">#B4B4BE</color>      <!-- 하단바 비선택 아이콘 -->
+    <color name="nav_selected_bg">#E8E8F0</color>   <!-- 하단바 선택 원 배경 -->
+    <color name="divider">#EEEEF2</color>
+    <color name="card_stroke">#E6E6EC</color>
+    <color name="text_gray">#8A8F99</color>
+    <color name="toggle_bg">#6D63B3</color>         <!-- 왕십리/한양대 토글 알약 배경 -->]
+    <color name="login_btn">#8B95EE</color>
+    <color name="login_check">#C5CAF8</color>
+    <color name="login_field_stroke">#E6E6EC</color>
+
+
+    <!-- ▼ 홈 화면(도착 정보 미리보기) 전용 색상 -->
+    <color name="dir_wangsimni">#7D4FE3</color>      <!-- 왕십리역 방면 (보라) -->
+    <color name="dir_hanyang">#6C8CF5</color>        <!-- 한양대·마장역 방면 (연파랑) -->
+    <color name="home_title">#26215C</color>
+    <color name="home_sub">#5B4FA8</color>
+    <color name="home_muted">#8A86A8</color>
+    <color name="home_card_stroke">#E4DEFA</color>
+    <color name="home_chevron">#AFA9EC</color>
+    <color name="home_on_highlight_sub">#E6FFFFFF</color>
+</resources>

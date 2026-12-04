@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 관리자 모드 > 운행 공지 작성 팝업 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp">
+
+        <TextView style="@style/AdminSectionTitle" android:layout_marginTop="4dp" android:text="공지 종류" />
+        <RadioGroup
+            android:id="@+id/noticeTypeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView style="@style/AdminSectionTitle" android:text="제목 (배너에 보이는 한 줄)" />
+        <EditText
+            android:id="@+id/noticeTitle"
+            style="@style/AdminTextField"
+            android:hint="예: 오늘 13~14시 2호차 운행 중단"
+            android:inputType="text"
+            android:maxLength="40" />
+
+        <TextView style="@style/AdminSectionTitle" android:text="자세한 내용 (선택)" />
+        <EditText
+            android:id="@+id/noticeBody"
+            style="@style/AdminTextField"
+            android:gravity="top"
+            android:hint="예: 차량 정비로 13시~14시 사이 2호차가 운행하지 않아요. 1호차만 운행해요."
+            android:inputType="textMultiLine"
+            android:minLines="3" />
+
+        <TextView style="@style/AdminSectionTitle" android:text="언제까지 보여줄까요?" />
+        <TextView
+            android:id="@+id/noticeEnd"
+            style="@style/AdminPickerField" />
+        <TextView
+            style="@style/AdminHint"
+            android:layout_marginBottom="8dp"
+            android:text="이 시각이 지나면 학생 화면에서 자동으로 사라져요" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ▼ 앱 전체에서 공통으로 쓰는 "셔틀버스 상단바".
+    기존에는 화면마다 상단바 색/뒤로가기 아이콘이 제각각(예: 커뮤니티만 다른 파란색 + 다른 뒤로가기
+    스타일)이었는데, 이 레이아웃 하나를 <include> 해서 모든 화면(왕십리역행/한양대역행/커뮤니티/분실물)이
+    같은 색상(@color/navy_header)과 같은 뒤로가기 아이콘(@drawable/ic_back)을 쓰도록 통일했다.
+
+    사용법:
+    - 각 화면 XML에서 <include layout="@layout/top_bar" android:id="@+id/topBar" .../> 로 삽입
+    - Activity/Fragment에서 R.id.tvTopBarTitle 에 화면 제목 텍스트를 설정
+    - R.id.btnBack 클릭 시 이전 화면으로 이동하도록 연결
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="@color/white">
+
+    <!-- 뒤로가기 버튼: 모든 화면에서 같은 아이콘(ic_back)을 사용 -->
+    <ImageView
+        android:id="@+id/btnBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:padding="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_back"
+        app:tint="@color/text_primary"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 화면 제목: 각 화면에서 setText로 내용만 바꿔서 재사용 -->
+    <TextView
+        android:id="@+id/tvTopBarTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="셔틀버스"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
